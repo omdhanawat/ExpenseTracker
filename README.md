@@ -39,7 +39,7 @@ To run this project on your local machine, follow these simple steps:
     ```
 2.  **Navigate to the project directory:**
     ```sh
-    cd ExpenseTracker
+    cd Expense_Tracker
     ```
 3.  **Open the application:**
     Simply open the `index.html` file in your web browser. No special servers or installations are needed.
