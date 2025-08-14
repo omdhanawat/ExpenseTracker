@@ -1,0 +1,309 @@
+:root {
+  --bg: #f4f6f8;
+  --card: #97c6ef;
+  --accent: #2b7a78;
+  --muted: #666;
+  --income: #2ecc71;
+  --expense: #e74c3c;
+}
+
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font-family: Inter, system-ui, Arial;
+  background: var(--bg);
+  display: flex;
+  justify-content: center;
+  padding: 28px 12px;
+}
+.app {
+  width: 100%;
+  max-width: 900px;
+  background: var(--card);
+  border-radius: 10px;
+  padding: 18px;
+  box-shadow: 0 6px 20px rgba(20, 20, 30, 0.06);
+}
+
+/* Header */
+header {
+  text-align: center;
+  margin-bottom: 12px;
+}
+header h1 {
+  margin: 0;
+  font-size: 20px;
+  color: var(--accent);
+}
+.hint {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* Summary */
+.summary {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  margin: 12px 0;
+}
+.summary > div {
+  flex: 1;
+  background: #fbfdfe;
+  padding: 12px;
+  border-radius: 8px;
+  text-align: center;
+}
+#balance {
+  font-size: 20px;
+  font-weight: 700;
+  color: #111;
+  margin-top: 6px;
+}
+.mini h3 {
+  font-size: 13px;
+  margin: 0;
+  color: var(--muted);
+}
+.mini div {
+  margin-top: 6px;
+  font-weight: 600;
+}
+
+/* Presets */
+.presets {
+  margin: 12px 0;
+}
+.preset-buttons {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.preset {
+    position: relative;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: #2b7a78;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+.preset:hover {
+  transform: translateY(-2px);
+}
+
+.preset::after{
+    content: "X";
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    width: 18px;
+    height: 18px;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background-color: #c0392b;
+    color: white;
+    border-radius: 50%;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+
+.preset-buttons.edit-mode .preset::after{
+    display: flex;
+}
+/* Form */
+.form-section {
+  margin: 16px 0;
+}
+form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  align-items: center;
+}
+form input[type="text"],
+form input[type="number"],
+form select,
+form input[type="date"] {
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #e0e6e8;
+}
+#t-desc {
+  grid-column: 1/3;
+}
+.form-actions {
+  grid-column: 1/3;
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  margin-top: 4px;
+}
+button {
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 0;
+  cursor: pointer;
+  background: var(--accent);
+  color: white;
+}
+button.muted {
+  background: #e9eef0;
+  color: #333;
+}
+.hidden {
+  display: none;
+}
+
+/* History list */
+
+/* In style.css */
+
+.heading-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.heading-row h2 {
+  margin: 0;
+}
+
+.heading-row button {
+  font-size: 14px;
+  padding: 6px 12px;
+  cursor: pointer;
+}
+
+
+.btn-danger {
+  background: #c0392b; /* A reddish color */
+  margin-top: 8px;
+}
+.history {
+  margin-top: 10px;
+}
+.tx-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.tx {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px;
+  border-radius: 8px;
+  background: #fafafa;
+  border: 1px solid #f1f4f5;
+}
+.tx .left {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.tx .meta {
+  font-size: 13px;
+  color: var(--muted);
+}
+.tx .amt {
+  font-weight: 700;
+  min-width: 110px;
+  text-align: right;
+}
+.tx.income {
+  border-left: 4px solid var(--income);
+}
+.tx.expense {
+  border-left: 4px solid var(--expense);
+}
+
+.tx button {
+  margin-left: 8px;
+  background: transparent;
+  color: var(--muted);
+  border: 0;
+  cursor: pointer;
+  padding: 6px;
+}
+.muted {
+  color: var(--muted);
+}
+
+
+/* In style.css, you can add this block at the end */
+
+/* The dark background overlay */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000; /* Ensure it's on top of everything */
+}
+
+/* The pop-up box itself */
+.modal-content {
+  background: white;
+  padding: 24px;
+  border-radius: 8px;
+  width: 90%;
+  max-width: 400px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.modal-content h3 {
+  margin: 0;
+  color: var(--accent);
+}
+
+.modal-content label {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+#modal-input {
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #e0e6e8;
+  font-size: 16px;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+/* The .hidden class is what we'll toggle with JavaScript */
+.hidden {
+  display: none !important; /* Use !important to override other display properties */
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+  form {
+    grid-template-columns: 1fr;
+  }
+  .summary {
+    flex-direction: column;
+    gap: 8px;
+  }
+}

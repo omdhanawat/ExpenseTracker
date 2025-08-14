@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Expense Tracker</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="icon"
+      type="image/png"
+      href="logo.png"
+    />
+  </head>
+  <body>
+    <main class="app">
+      <header>
+        <h1>Expense Tracker</h1>
+        <small class="hint">Quick daily logging + persistent storage</small>
+      </header>
+
+      <!-- Summary -->
+      <section class="summary">
+        <div>
+          <h2>Balance</h2>
+          <div id="balance">₹0.00</div>
+        </div>
+        <div class="mini">
+          <h3>Income</h3>
+          <div id="income">₹0.00</div>
+        </div>
+        <div class="mini">
+          <h3>Expense</h3>
+          <div id="expense">₹0.00</div>
+        </div>
+      </section>
+
+      <!-- Quick presets -->
+      <section class="presets">
+        <h3>Quick Add (Daily)</h3>
+        <div class="preset-buttons">
+          <button class="preset" data-desc="Lunch">Lunch</button>
+          <button class="preset" data-desc="Dinner">Dinner</button>
+          <button class="preset" data-desc="Travel">Travel</button>
+          <button id="add-preset-btn" title="Add new preset button">+</button>
+          <button id="edit-presets-btn">Edit</button>
+        </div>
+      </section>
+
+      <!-- Add / Edit form -->
+      <section class="form-section">
+        <h3 id="form-title">Add Transaction</h3>
+        <form id="transaction-form">
+          <input
+            id="t-desc"
+            type="text"
+            placeholder="Description (e.g. Grocery)"
+            required
+          />
+          <input
+            id="t-amount"
+            type="number"
+            step="0.01"
+            placeholder="Amount"
+            required
+          />
+          <select id="t-type">
+            <option value="expense">Expense</option>
+            <option value="income">Income</option>
+          </select>
+          <select id="t-category">
+            <option value="Food">Food</option>
+            <option value="Travel">Travel</option>
+            <option value="Bills">Bills</option>
+            <option value="Shopping">Shopping</option>
+            <option value="Entertainment">Entertainment</option>
+            <option value="Other">Other</option>
+          </select>
+          <input id="t-date" type="date" />
+          <!-- hidden field used for editing -->
+          <input id="t-id" type="hidden" />
+          <div class="form-actions">
+            <button type="submit" id="submit-btn">Add Transaction</button>
+            <button type="button" id="cancel-edit" class="muted hidden">
+              Cancel
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Transaction list -->
+      <section class="history">
+        <div class="heading-row">
+          <h2>Transaction History</h2>
+          <button id="reset-btn" class="btn-danger">Reset All Data</button>
+        </div>
+        <ul id="transaction-list" class="tx-list"></ul>
+        <p id="empty-msg" class="muted">No transactions yet.</p>
+      </section>
+
+      <div id="custom-modal" class="modal-overlay hidden">
+        <div class="modal-content">
+          <h3 id="modal-title">Modal Title</h3>
+          <label id="modal-label" for="modal-input">Label</label>
+          <input id="modal-input" type="text" autocomplete="off" />
+          <div class="modal-actions">
+            <button id="modal-cancel-btn" class="muted">Cancel</button>
+            <button id="modal-confirm-btn">Confirm</button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
